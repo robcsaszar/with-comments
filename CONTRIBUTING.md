@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for considering a contribution to `with-comment`. This is a small, single-skill repo.
+Thanks for considering a contribution to `with-comments`. This is a small, single-skill repo.
 
 ## Before you start
 
@@ -12,7 +12,7 @@ Thanks for considering a contribution to `with-comment`. This is a small, single
 ## Making a change
 
 1. Fork and branch from `main`.
-2. Keep edits inside `skills/with-comment/`, and `evals/with-comment/` when a case changes.
+2. Keep edits inside `skills/with-comments/`, and `evals/with-comments/` when a case changes.
 3. Keep `scripts/lint-comments.mjs` one file with no import outside Node: projects copy that file alone.
 4. Keep the five category names identical in `SKILL.md`, `references/classifier-brief.md`, `scripts/apply.mjs`, `scripts/record.mjs`, and `assets/dashboard.js`.
 5. Run `node --check` on each script you touched, and run the lint through `--init`, a raised count, a lowered count, and `--update` on a throwaway project.

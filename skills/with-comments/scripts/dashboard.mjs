@@ -11,7 +11,7 @@ export function render(gains) {
   const data = JSON.stringify(gains).replace(/</g, "\\u003c");
   const parts = [
     ['<link rel="stylesheet" href="dashboard.css" />', `<style>\n${asset("dashboard.css")}</style>`],
-    ['<script src="gains.js"></script>', `<script>window.WITH_COMMENT_GAINS = ${data};</script>`],
+    ['<script src="gains.js"></script>', `<script>window.WITH_COMMENTS_GAINS = ${data};</script>`],
     ['<script src="dashboard.js"></script>', `<script>\n${asset("dashboard.js")}</script>`],
   ];
   let html = asset("dashboard.html");
@@ -33,7 +33,7 @@ function main() {
   if (flag("data") && !existsSync(dataPath)) throw new Error(`${dataPath}: no such file`);
   const gains = existsSync(dataPath) ? JSON.parse(readFileSync(dataPath, "utf8")) : { runs: [] };
   if (!Array.isArray(gains.runs)) throw new Error(`${dataPath}: expected {"runs": [...]}`);
-  const out = flag("out") ?? join(tmpdir(), "with-comment-dashboard.html");
+  const out = flag("out") ?? join(tmpdir(), "with-comments-dashboard.html");
   writeFileSync(out, render(gains));
   console.log(`${gains.runs.length} ${gains.runs.length === 1 ? "run" : "runs"} from ${dataPath}. Open ${out}`);
 }

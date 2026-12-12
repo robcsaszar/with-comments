@@ -1,5 +1,5 @@
 (() => {
-  const runs = window.WITH_COMMENT_GAINS?.runs ?? [];
+  const runs = window.WITH_COMMENTS_GAINS?.runs ?? [];
   const CATEGORIES = [
     ["tautology", "Tautology", "--series-1"],
     ["stale", "Stale", "--series-2"],

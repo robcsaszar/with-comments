@@ -1,10 +1,10 @@
 ---
-name: with-comment
-description: "Use when asked to remove, audit, classify, or clean up code comments or JSDoc in a path; when the project's lint fails on a comment count (`N comments, baseline allows M`) or `comment-baseline.json` must go down; when a project wants to ban code comments behind a ratchet and has none yet; when someone asks how many comments are left or wants the comment gains dashboard; or when a comment is about to be added and its content needs a home. Triggers are with-comment, comment audit, delete comments, clear comments, comment ratchet, comment baseline, WHY pointer, comment dashboard. Covers JavaScript, TypeScript, JSX, Svelte and Vue sources. Don't use for prose docs, for review or issue-tracker comments, or for CSS comments."
+name: with-comments
+description: "Use when asked to remove, audit, classify, or clean up code comments or JSDoc in a path; when the project's lint fails on a comment count (`N comments, baseline allows M`) or `comment-baseline.json` must go down; when a project wants to ban code comments behind a ratchet and has none yet; when someone asks how many comments are left or wants the comment gains dashboard; or when a comment is about to be added and its content needs a home. Triggers are with-comments, comment audit, delete comments, clear comments, comment ratchet, comment baseline, WHY pointer, comment dashboard. Covers JavaScript, TypeScript, JSX, Svelte and Vue sources. Don't use for prose docs, for review or issue-tracker comments, or for CSS comments."
 argument-hint: "[path or glob]"
 ---
 
-# With comment
+# With comments
 
 Comments are banned. `lint-comments.mjs`, wired into the project's lint step, holds a per-file count in `comment-baseline.json`; a count may fall, never rise. This skill takes a path to zero.
 

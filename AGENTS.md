@@ -2,7 +2,7 @@
 
 ## Mission
 
-This repo publishes the `with-comment` skill for others to install. There is no build and no package to install; the deliverable is the contents of `skills/with-comment/`, scripts included. Judge changes by one test: would a stranger who installs this skill into their own project get a working comment ratchet and a correct clear of one path out of it, with their own package manager, their own decision-record directory, and their own tracker?
+This repo publishes the `with-comments` skill for others to install. There is no build and no package to install; the deliverable is the contents of `skills/with-comments/`, scripts included. Judge changes by one test: would a stranger who installs this skill into their own project get a working comment ratchet and a correct clear of one path out of it, with their own package manager, their own decision-record directory, and their own tracker?
 
 ## Judgment boundaries
 

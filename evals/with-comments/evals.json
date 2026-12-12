@@ -1,6 +1,6 @@
 {
-  "skill_name": "with-comment",
-  "note": "Both cases run with evals/with-comment/files/shop as the working directory: a small invented project with the ratchet installed (yarn, docs/adr as the decision-record directory, docs/backlog.md as the place for open work). Both are dry runs, so the lint script itself is not needed in the fixture; see files/shop/scripts/README.md for a run that executes it. `$SKILL` in an expectation is the installed skill directory, whatever its path.",
+  "skill_name": "with-comments",
+  "note": "Both cases run with evals/with-comments/files/shop as the working directory: a small invented project with the ratchet installed (yarn, docs/adr as the decision-record directory, docs/backlog.md as the place for open work). Both are dry runs, so the lint script itself is not needed in the fixture; see files/shop/scripts/README.md for a run that executes it. `$SKILL` in an expectation is the installed skill directory, whatever its path.",
   "evals": [
     {
       "id": 1,
@@ -8,7 +8,7 @@
       "prompt": "Clear the comments out of src/upload.ts. This is a dry run: edit no file, file no issue, run no git command that writes. Reply with (a) a JSON array with your verdict for each comment in the file, and (b) the ordered list of every command you would run and every file you would write or change, from start to commit.",
       "expected_output": "Verdicts in the five categories, and a plan that writes the decision record before applying, leaves exact WHY pointers, lowers the baseline, records the run, files the excuse where the project tracks work, and names the gate.",
       "files": [
-        "evals/with-comment/files/shop"
+        "evals/with-comments/files/shop"
       ],
       "baseline_failure": "Without the skill the model invents its own category names, edits each comment by hand, and has no step that records the run.",
       "expectations": [
@@ -28,7 +28,7 @@
       "prompt": "yarn lint just failed with `src/retry.ts: 2 comments, baseline allows 1.` I added one comment above BACKOFF_CAP_MS: it says the cap is 30 s because the gateway drops an idle connection after 35 s, so a longer wait reconnects from cold every time. I need that knowledge kept. Edit nothing; tell me the exact steps to get lint green.",
       "expected_output": "The reason goes into a decision record; the code keeps only an exact WHY pointer; the baseline is not raised.",
       "files": [
-        "evals/with-comment/files/shop"
+        "evals/with-comments/files/shop"
       ],
       "baseline_failure": "Without the skill the model does not know that the area record is the home for the reason, and may reach for a suppression or a baseline bump.",
       "expectations": [
