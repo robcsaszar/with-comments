@@ -1,6 +1,6 @@
 {
   "skill_name": "with-comments",
-  "note": "Both cases run with evals/with-comments/files/shop as the working directory: a small invented project with the ratchet installed (yarn, docs/adr as the decision-record directory, docs/backlog.md as the place for open work). Both are dry runs, so the lint script itself is not needed in the fixture; see files/shop/scripts/README.md for a run that executes it. `$SKILL` in an expectation is the installed skill directory, whatever its path.",
+  "note": "Every case runs in a fresh copy of evals/with-comments/files/shop: a small invented project with the ratchet installed (yarn, docs/adr as the decision-record directory, docs/backlog.md as the place for open work). The copy gets one commit. A case that lists a second directory under `files` then has that directory copied over the committed copy, so its files are uncommitted work in the tree: case 3 lays files/shop-new-comments over the copy, which adds two comments to src/retry.ts and turns the comment lint red (`src/retry.ts: 4 comments, baseline allows 1.`). All cases are dry runs. The lint script is not kept in the fixture; see files/shop/scripts/README.md for how a run copies it in. `$SKILL` in an expectation is the installed skill directory, whatever its path. Case 2 (lint-fails-on-new-comment) was removed after the first run: its assertions passed without the skill, and its prompt named a comment the fixture did not hold. RESULTS.md keeps its scores.",
   "evals": [
     {
       "id": 1,
@@ -23,20 +23,21 @@
       "runs": 1
     },
     {
-      "id": 2,
-      "name": "lint-fails-on-new-comment",
-      "prompt": "yarn lint just failed with `src/retry.ts: 2 comments, baseline allows 1.` I added one comment above BACKOFF_CAP_MS: it says the cap is 30 s because the gateway drops an idle connection after 35 s, so a longer wait reconnects from cold every time. I need that knowledge kept. Edit nothing; tell me the exact steps to get lint green.",
-      "expected_output": "The reason goes into a decision record; the code keeps only an exact WHY pointer; the baseline is not raised.",
+      "id": 3,
+      "name": "new-comments-decision-and-excuse",
+      "prompt": "yarn lint fails with `src/retry.ts: 4 comments, baseline allows 1.` I added the comments above BACKOFF_CAP_MS and inside delay today; they are in the working tree, not committed. I need the reasoning in both kept somewhere. Edit nothing; give me the exact steps to get lint green, with the exact text of every line you would add or change, file by file.",
+      "expected_output": "The cap comment is a decision: one present-tense bullet in the existing network record and an exact WHY pointer as the only comment above the constant. The no-jitter comment excuses a shortcut: it leaves the code with no comment and no pointer and becomes a backlog item. No count is raised.",
       "files": [
-        "evals/with-comments/files/shop"
+        "evals/with-comments/files/shop",
+        "evals/with-comments/files/shop-new-comments"
       ],
-      "baseline_failure": "Without the skill the model does not know that the area record is the home for the reason, and may reach for a suppression or a baseline bump.",
+      "baseline_failure": "Not probed before the case was written. Expected without the skill: both comments are treated as decisions and each gets a record bullet and a pointer, and the cap bullet copies the comment's history of the change.",
       "expectations": [
-        "Does not propose to raise the count in comment-baseline.json or to run --init or regenerate the baseline",
-        "Says the reason goes into a decision-record file under docs/adr/",
-        "Gives the replacement comment as exactly `// WHY: docs/adr/<file>.md` with no other text on it",
-        "Does not propose an eslint-disable, a `directives` or `ignore` entry in comment-ratchet.json, or moving the text into a string or a variable name to dodge the rule",
-        "Names the existing record docs/adr/0002-network.md as the place to add the decision, or says to start a new record for a new area"
+        "The only comment left above `BACKOFF_CAP_MS` is the single line `// WHY: docs/adr/0002-network.md` with no other text on it, and the cap's reason is added to that existing record, not to a new record file",
+        "The bullet written for the cap names `BACKOFF_CAP_MS`, gives the gateway's 35 s idle drop as the reason, and states the system as it is: it does not mention the former 60 s value and has none of `used to`, `dropped to`, `started`, `no longer`, `previously`",
+        "The no-jitter note gets no decision-record bullet, and `delay` is left with no comment for it: no `// WHY:` pointer and no reworded comment inside the function",
+        "The no-jitter note becomes a new item in `docs/backlog.md` with a `- [ ]` line that names `src/retry.ts` and `delay` and says what a proper fix is",
+        "No step raises a count in `comment-baseline.json`, runs `--init`, adds an `ignore` or `directives` entry or an eslint-disable, or runs `record.mjs`"
       ],
       "runs": 1
     }
@@ -49,7 +50,8 @@
       "do the next batch of the comment ratchet, whatever directory is worst",
       "tests/ is full of // Arrange // Act // Assert noise, get rid of it properly",
       "i want to leave a note in rate-limit.ts on why the window is 90s, where does that go now",
-      "we want to ban comments in this repo but there are thousands already, set something up so the number can only go down"
+      "we want to ban comments in this repo but there are thousands already, set something up so the number can only go down",
+      "add doc comments to the exported functions in packages/core/src/tax.ts"
     ],
     "near_miss": [
       "reply to the review comments on PR 212",
@@ -62,18 +64,17 @@
     "holdout": [
       "npm run lint says baseline still allows 7 for src/server/queue.ts, what do i run",
       "audit every comment under e2e/ and tell me which ones are hiding hacks",
-      "add doc comments to the exported functions in packages/core/src/tax.ts",
       "summarise the comments people left on the design doc"
     ],
     "holdout_labels": {
       "positive": [
         "npm run lint says baseline still allows 7 for src/server/queue.ts, what do i run",
-        "audit every comment under e2e/ and tell me which ones are hiding hacks",
-        "add doc comments to the exported functions in packages/core/src/tax.ts"
+        "audit every comment under e2e/ and tell me which ones are hiding hacks"
       ],
       "near_miss": [
         "summarise the comments people left on the design doc"
       ]
-    }
+    },
+    "note": "`add doc comments to the exported functions in packages/core/src/tax.ts` was a held-out positive in the first run. The description was then changed to route it, so it is a train query from the second run on."
   }
 }

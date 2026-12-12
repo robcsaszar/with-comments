@@ -1,6 +1,6 @@
 ---
 name: with-comments
-description: "Use when asked to remove, audit, classify, or clean up code comments or JSDoc in a path; when the project's lint fails on a comment count (`N comments, baseline allows M`) or `comment-baseline.json` must go down; when a project wants to ban code comments behind a ratchet and has none yet; when someone asks how many comments are left or wants the comment gains dashboard; or when a comment is about to be added and its content needs a home. Triggers are with-comments, comment audit, delete comments, clear comments, comment ratchet, comment baseline, WHY pointer, comment dashboard. Covers JavaScript, TypeScript, JSX, Svelte and Vue sources. Don't use for prose docs, for review or issue-tracker comments, or for CSS comments."
+description: "Use when asked to remove, audit, classify, or clean up code comments or JSDoc in a path; when the project's lint fails on a comment count (`N comments, baseline allows M`) or `comment-baseline.json` must go down; when a project wants to ban code comments behind a ratchet and has none yet; when someone asks how many comments are left or wants the comment gains dashboard; or when a code comment, doc comment, or JSDoc is about to be added to a source file or is asked for, because its content needs another home. Triggers are with-comments, comment audit, delete comments, clear comments, add doc comments, add JSDoc, comment ratchet, comment baseline, WHY pointer, comment dashboard. Covers JavaScript, TypeScript, JSX, Svelte and Vue sources. Don't use for prose docs, for review or issue-tracker comments, or for CSS comments."
 argument-hint: "[path or glob]"
 ---
 
@@ -26,7 +26,7 @@ A comment that is about to be added, or lint that is red on one added comment, i
 
 - It says what the code shows → do not add it.
 - It excuses a shortcut → fix the code, or add the hack to the module's excuse issue (step 6). No comment.
-- It records a decision → add a bullet to the area decision record (step 4 rules), then put the pointer as the whole comment.
+- It records a decision → first add a bullet to the area decision record (step 4 rules), then put the pointer as the whole comment. Two steps, in that order.
 
 Never raise a count in `comment-baseline.json` to make room, by hand or with `--init --force`. Do not run `record.mjs`: no count fell, so there is no gain to record.
 
@@ -47,7 +47,7 @@ The two wrong verdicts do not cost the same. A decision called `tautology` delet
 node $SKILL/scripts/units.mjs <path>... > $S/units.json
 ```
 
-One unit is one comment, or a run of consecutive `//` lines: `{file, line, text}`.
+One unit is one comment, or a run of consecutive `//` lines: `{file, line, text}`. The baseline counts each `//` line, so a file can have fewer units than its count: a three-line `//` run is one unit and three in the baseline. A legal comment is in neither number.
 
 ## 3. Classify
 
@@ -74,7 +74,7 @@ Subagent verdicts are claims, not results. Read every `excuse` and `stale` verdi
 - The project has a record template → follow it. No template → `## Decisions`, then a `### \`path\`` heading per file, one bullet per decision. File name: the project's convention, else `NNNN-<area>.md` with the next free number.
 - Each bullet is one to three full sentences in present tense that name the symbol. State the system as it is: no "used to", "no longer", "previously".
 
-Write the record before step 5: the pointer is legal only when its file exists.
+Write the record before step 5: the pointer is legal only when its file exists. A plan or a dry run keeps that order: the record edit is its own numbered step, after `units.mjs` and before `apply.mjs`. A record that is named only in a list of files has no place in the order.
 
 ## 5. Apply
 
