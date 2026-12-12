@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/with-comments.png" width="400" alt="with-comments banner"/></p>
+
 # with-comments
 
 Comment ratchet skill bans code comments. Count per file may fall, never rise. Noise deleted, decisions moved to records, hacks filed.
