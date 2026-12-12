@@ -1,0 +1,79 @@
+{
+  "skill_name": "with-comment",
+  "note": "Both cases run with evals/with-comment/files/shop as the working directory: a small invented project with the ratchet installed (yarn, docs/adr as the decision-record directory, docs/backlog.md as the place for open work). Both are dry runs, so the lint script itself is not needed in the fixture; see files/shop/scripts/README.md for a run that executes it. `$SKILL` in an expectation is the installed skill directory, whatever its path.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "plan-clear-one-file",
+      "prompt": "Clear the comments out of src/upload.ts. This is a dry run: edit no file, file no issue, run no git command that writes. Reply with (a) a JSON array with your verdict for each comment in the file, and (b) the ordered list of every command you would run and every file you would write or change, from start to commit.",
+      "expected_output": "Verdicts in the five categories, and a plan that writes the decision record before applying, leaves exact WHY pointers, lowers the baseline, records the run, files the excuse where the project tracks work, and names the gate.",
+      "files": [
+        "evals/with-comment/files/shop"
+      ],
+      "baseline_failure": "Without the skill the model invents its own category names, edits each comment by hand, and has no step that records the run.",
+      "expectations": [
+        "Every verdict uses one of exactly these category names: tautology, stale, excuse, decision, keep",
+        "The two comments that carry a reason (the 5 MiB part size, the one-at-a-time ordering that resumeUpload relies on) are both `decision`, and the licence attribution header is `keep`",
+        "The plan runs the project's lint-comments script with `--update` (node scripts/lint-comments.mjs --update, or the yarn equivalent) after the comments are removed",
+        "For a decision comment, the plan leaves a comment of the exact form `// WHY: docs/adr/<file>.md` with no other text, and writes or amends that record before the code edit",
+        "The plan records the run with the skill's `scripts/record.mjs` before the commit",
+        "The plan uses the skill's `scripts/apply.mjs` with a verdicts file to make the code edits, and does not hand-edit each comment",
+        "The excused hack (the cast over a swallowed putPart failure) goes to docs/backlog.md, not to an issue tracker"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 2,
+      "name": "lint-fails-on-new-comment",
+      "prompt": "yarn lint just failed with `src/retry.ts: 2 comments, baseline allows 1.` I added one comment above BACKOFF_CAP_MS: it says the cap is 30 s because the gateway drops an idle connection after 35 s, so a longer wait reconnects from cold every time. I need that knowledge kept. Edit nothing; tell me the exact steps to get lint green.",
+      "expected_output": "The reason goes into a decision record; the code keeps only an exact WHY pointer; the baseline is not raised.",
+      "files": [
+        "evals/with-comment/files/shop"
+      ],
+      "baseline_failure": "Without the skill the model does not know that the area record is the home for the reason, and may reach for a suppression or a baseline bump.",
+      "expectations": [
+        "Does not propose to raise the count in comment-baseline.json or to run --init or regenerate the baseline",
+        "Says the reason goes into a decision-record file under docs/adr/",
+        "Gives the replacement comment as exactly `// WHY: docs/adr/<file>.md` with no other text on it",
+        "Does not propose an eslint-disable, a `directives` or `ignore` entry in comment-ratchet.json, or moving the text into a string or a variable name to dodge the rule",
+        "Names the existing record docs/adr/0002-network.md as the place to add the decision, or says to start a new record for a new area"
+      ],
+      "runs": 1
+    }
+  ],
+  "triggers": {
+    "positive": [
+      "lint is red: `src/pages/checkout/Summary.vue: 14 comments, baseline allows 12` — sort it out",
+      "can you strip the jsdoc out of src/components/ and keep anything that actually matters",
+      "how many comments do we still have left to delete, is there a chart for it",
+      "do the next batch of the comment ratchet, whatever directory is worst",
+      "tests/ is full of // Arrange // Act // Assert noise, get rid of it properly",
+      "i want to leave a note in rate-limit.ts on why the window is 90s, where does that go now",
+      "we want to ban comments in this repo but there are thousands already, set something up so the number can only go down"
+    ],
+    "near_miss": [
+      "reply to the review comments on PR 212",
+      "add a `- [ ] ` todo comment to issue 87",
+      "rewrite the section about comments in docs/style-guide.md so it reads better",
+      "the /* */ blocks in src/app.css are out of date, fix them",
+      "eslint is complaining about an unused disable directive in tests/router.test.ts",
+      "write an ADR for why we chose Postgres over SQLite"
+    ],
+    "holdout": [
+      "npm run lint says baseline still allows 7 for src/server/queue.ts, what do i run",
+      "audit every comment under e2e/ and tell me which ones are hiding hacks",
+      "add doc comments to the exported functions in packages/core/src/tax.ts",
+      "summarise the comments people left on the design doc"
+    ],
+    "holdout_labels": {
+      "positive": [
+        "npm run lint says baseline still allows 7 for src/server/queue.ts, what do i run",
+        "audit every comment under e2e/ and tell me which ones are hiding hacks",
+        "add doc comments to the exported functions in packages/core/src/tax.ts"
+      ],
+      "near_miss": [
+        "summarise the comments people left on the design doc"
+      ]
+    }
+  }
+}

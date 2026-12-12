@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comment removal gains</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body class="viz-root">
+    <main>
+      <header>
+        <h1>Comment removal gains</h1>
+        <p id="subtitle"></p>
+      </header>
+      <section class="tiles" id="tiles" aria-label="Totals"></section>
+      <section class="panel">
+        <h2>Comments left in the codebase</h2>
+        <p class="note">After each run. The ratchet lets this line only fall.</p>
+        <div class="chart" id="burndown"></div>
+      </section>
+      <section class="panel">
+        <h2>What each run removed</h2>
+        <p class="note">Comment units per run, by category.</p>
+        <ul class="legend" id="legend"></ul>
+        <div class="chart" id="categories"></div>
+      </section>
+      <section class="panel">
+        <h2>Runs</h2>
+        <div class="scroll"><table id="runs"></table></div>
+      </section>
+    </main>
+    <div id="tooltip" role="status" hidden></div>
+    <script src="gains.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

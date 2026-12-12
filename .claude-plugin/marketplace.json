@@ -1,0 +1,15 @@
+{
+  "name": "with-comment",
+  "owner": {
+    "name": "Rob Csaszar",
+    "url": "https://nhg.design"
+  },
+  "plugins": [
+    {
+      "name": "robcsaszar-with-comment",
+      "source": "./",
+      "description": "Bans code comments behind a ratchet: a per-file comment count that may fall but never rise. Classifies each comment, deletes the noise, moves real decisions to decision records behind a WHY pointer, files the excused hacks, and charts the gains",
+      "version": "0.1.0"
+    }
+  ]
+}

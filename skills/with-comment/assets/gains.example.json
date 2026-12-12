@@ -1,0 +1,46 @@
+{
+  "runs": [
+    {
+      "date": "2026-01-12",
+      "scope": "src/billing",
+      "files": 18,
+      "tautology": 96,
+      "stale": 7,
+      "excuse": 4,
+      "decision": 21,
+      "kept": 1,
+      "linesRemoved": 241,
+      "commentsBefore": 640,
+      "commentsAfter": 512,
+      "issues": 1
+    },
+    {
+      "date": "2026-01-19",
+      "scope": "src/checkout",
+      "files": 31,
+      "tautology": 148,
+      "stale": 12,
+      "excuse": 9,
+      "decision": 40,
+      "kept": 0,
+      "linesRemoved": 377,
+      "commentsBefore": 512,
+      "commentsAfter": 303,
+      "issues": 2
+    },
+    {
+      "date": "2026-01-27",
+      "scope": "tests",
+      "files": 44,
+      "tautology": 187,
+      "stale": 3,
+      "excuse": 1,
+      "decision": 12,
+      "kept": 0,
+      "linesRemoved": 229,
+      "commentsBefore": 303,
+      "commentsAfter": 100,
+      "issues": 1
+    }
+  ]
+}

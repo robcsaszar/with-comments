@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
+
+## [0.1.0] - 2026-12-12
+
+### Added
+
+- Initial release: with-comment skill. Takes a path to zero comments under a ratchet: extracts each comment as a unit, classifies it (`tautology`, `stale`, `excuse`, `decision`, `keep`), deletes the noise, moves each decision to a decision record behind a `// WHY:` pointer, files the excused hacks where the project tracks work, lowers the baseline, and records the run.
+- `scripts/lint-comments.mjs` — the ratchet itself. One dependency-free Node file that counts comments per file in JavaScript, TypeScript, JSX, Svelte, and Vue sources and compares them with `comment-baseline.json`; `--init` writes the first baseline, `--update` lowers it and never raises it. Scope, ignored paths, extra tool directives, and the decision-record directory are set in `comment-ratchet.json` or by flag.
+- `references/setup.md` — how to install the ratchet in a project and wire it into the lint step with any package manager, or with none.
+- `scripts/record.mjs` and `scripts/dashboard.mjs` — each run is appended to `comment-gains.json` in the project, and the dashboard is built from it as one self-contained HTML file. It renders an empty state when no run is recorded.
+- Eval suite under `evals/with-comment/` with a self-contained fixture project.
+
+[0.1.0]: https://github.com/robcsaszar/with-comment/releases/tag/v0.1.0
