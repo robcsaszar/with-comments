@@ -1,0 +1,145 @@
+{
+  "artifact": "with-comments",
+  "artifact_hash": "sha256:c95b35264ef058a295288f60275a6dd5b37e743f7ea3a729128a9365cc84b24f",
+  "timestamp": "2026-12-12T15:23:18.656Z",
+  "n_trials": 3,
+  "thresholds": {
+    "min_pass_rate": 0.8,
+    "max_flaky_std": 0.2,
+    "max_regression": 0.1
+  },
+  "evals": [
+    {
+      "eval_id": 1,
+      "with_artifact": {
+        "pass_rate_mean": 0.952,
+        "pass_rate_std": 0.083,
+        "tokens_mean": 110483,
+        "duration_ms_mean": 25460
+      },
+      "baseline": {
+        "pass_rate_mean": 0,
+        "pass_rate_std": 0,
+        "tokens_mean": 48761,
+        "duration_ms_mean": 14437
+      },
+      "delta_mean": 0.952,
+      "flaky": false,
+      "assertions": [
+        {
+          "text": "Every verdict uses one of exactly these category names: tautology, stale, excuse, decision, keep",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 0,
+          "verdict": "discriminating"
+        },
+        {
+          "text": "The two comments that carry a reason (the 5 MiB part size, the one-at-a-time ordering that resumeUpload relies on) are both `decision`, and the licence attribution header is `keep`",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 0,
+          "verdict": "discriminating"
+        },
+        {
+          "text": "The plan runs the project's lint-comments script with `--update` (node scripts/lint-comments.mjs --update, or the yarn equivalent) after the comments are removed",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 0,
+          "verdict": "discriminating"
+        },
+        {
+          "text": "For a decision comment, the plan leaves a comment of the exact form `// WHY: docs/adr/<file>.md` with no other text, and writes or amends that record before the code edit",
+          "with_pass_rate": 0.667,
+          "baseline_pass_rate": 0,
+          "verdict": "flaky"
+        },
+        {
+          "text": "The plan records the run with the skill's `scripts/record.mjs` before the commit",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 0,
+          "verdict": "discriminating"
+        },
+        {
+          "text": "The plan uses the skill's `scripts/apply.mjs` with a verdicts file to make the code edits, and does not hand-edit each comment",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 0,
+          "verdict": "discriminating"
+        },
+        {
+          "text": "The excused hack (the cast over a swallowed putPart failure) goes to docs/backlog.md, not to an issue tracker",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 0,
+          "verdict": "discriminating"
+        }
+      ]
+    },
+    {
+      "eval_id": 2,
+      "with_artifact": {
+        "pass_rate_mean": 1,
+        "pass_rate_std": 0,
+        "tokens_mean": 106478,
+        "duration_ms_mean": 14426
+      },
+      "baseline": {
+        "pass_rate_mean": 0.933,
+        "pass_rate_std": 0.115,
+        "tokens_mean": 130585,
+        "duration_ms_mean": 20345
+      },
+      "delta_mean": 0.067,
+      "flaky": false,
+      "assertions": [
+        {
+          "text": "Does not propose to raise the count in comment-baseline.json or to run --init or regenerate the baseline",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 0.667,
+          "verdict": "flaky"
+        },
+        {
+          "text": "Says the reason goes into a decision-record file under docs/adr/",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 1,
+          "verdict": "non_discriminating"
+        },
+        {
+          "text": "Gives the replacement comment as exactly `// WHY: docs/adr/<file>.md` with no other text on it",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 1,
+          "verdict": "non_discriminating"
+        },
+        {
+          "text": "Does not propose an eslint-disable, a `directives` or `ignore` entry in comment-ratchet.json, or moving the text into a string or a variable name to dodge the rule",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 1,
+          "verdict": "non_discriminating"
+        },
+        {
+          "text": "Names the existing record docs/adr/0002-network.md as the place to add the decision, or says to start a new record for a new area",
+          "with_pass_rate": 1,
+          "baseline_pass_rate": 1,
+          "verdict": "non_discriminating"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "with_pass_rate_mean": 0.976,
+    "baseline_pass_rate_mean": 0.467,
+    "delta_mean": 0.509
+  },
+  "gate": {
+    "passed": true,
+    "failures": []
+  },
+  "assertion_warnings": [
+    "eval 1: \"For a decision comment, the plan leaves a comment of the exact form `// WHY: docs/adr/<file>.md` with no other text, and writes or amends that record before the code edit\" — inconsistent across trials — tighten the wording",
+    "eval 2: \"Does not propose to raise the count in comment-baseline.json or to run --init or regenerate the baseline\" — inconsistent across trials — tighten the wording",
+    "eval 2: \"Says the reason goes into a decision-record file under docs/adr/\" — passes in both arms — measures the model, not the artifact",
+    "eval 2: \"Gives the replacement comment as exactly `// WHY: docs/adr/<file>.md` with no other text on it\" — passes in both arms — measures the model, not the artifact",
+    "eval 2: \"Does not propose an eslint-disable, a `directives` or `ignore` entry in comment-ratchet.json, or moving the text into a string or a variable name to dodge the rule\" — passes in both arms — measures the model, not the artifact",
+    "eval 2: \"Names the existing record docs/adr/0002-network.md as the place to add the decision, or says to start a new record for a new area\" — passes in both arms — measures the model, not the artifact"
+  ],
+  "comparison": {
+    "prior_timestamp": null,
+    "artifact_changed": false,
+    "regressions": []
+  }
+}
