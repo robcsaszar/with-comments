@@ -84,3 +84,4 @@ jobs:
             --title "$TAG" \
             --notes-file notes.md)
           echo "Released $TAG at $GITHUB_SHA: $url" >> "$GITHUB_STEP_SUMMARY"
+
