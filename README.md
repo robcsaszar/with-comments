@@ -66,6 +66,8 @@ The two wrong verdicts do not cost the same, and the skill is built around that:
 
 **The gains.** Each run is appended to `comment-gains.json` in the project. The skill's `scripts/dashboard.mjs` builds one self-contained HTML page from it: comments left after each run, what each run removed by category, and the totals. Run it with `--data` on the skill's `assets/gains.example.json` to see it with sample numbers.
 
+The rest of my skills and agents are listed at [nhg.design/skills](https://nhg.design/skills).
+
 ## License
 
 [MIT](LICENSE) © Rob Csaszar
